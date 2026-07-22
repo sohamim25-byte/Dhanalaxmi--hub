@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard — Dhanalaxmi Logistics</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+{% include 'partials/header.html' %}
+
+<div class="dash-container">
+
+    <div class="search-panel">
+        <h2>Search Truck &amp; Driver</h2>
+        <form class="search-form" action="{{ url_for('dashboard') }}" method="get">
+            <input type="text" name="truck_no" placeholder="e.g. OD02AB1234" value="{{ truck_no or '' }}" required>
+            <button type="submit">Search</button>
+        </form>
+    </div>
+
+    {% if searched %}
+        {% if truck %}
+            <div class="result-card">
+                <h3>Truck {{ truck.truck_no }}</h3>
+                <div class="result-row"><span class="label">Driver Name</span><span>{{ truck.driver_name }}</span></div>
+                <div class="result-row"><span class="label">Driver Phone</span><span>{{ truck.driver_phone }}</span></div>
+                <div class="result-row"><span class="label">Route</span><span>{{ truck.route }}</span></div>
+                <div class="result-row"><span class="label">Status</span><span class="status-tag">{{ truck.status }}</span></div>
+            </div>
+        {% else %}
+            <div class="result-card">
+                <p>No truck found with that number. Double-check and try again.</p>
+            </div>
+        {% endif %}
+    {% endif %}
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About Us — Dhanalaxmi Logistics</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+{% include 'partials/header.html' %}
+
+<section class="page-banner">
+    <h2>About Dhanalaxmi Logistics</h2>
+</section>
+
+<section class="container">
+    <h2 class="section-title">Where We Operate</h2>
+    <div class="card" style="max-width:800px;margin:0 auto 30px;">
+        <p>
+            We currently serve major industrial clients including the
+            <strong>JSW Cement plant</strong> and the <strong>OCL plant</strong>,
+            providing reliable road transportation and logistics support to keep
+            their supply chains moving.
+        </p>
+    </div>
+    <div class="state-badges">
+        <span class="state-badge">Andhra Pradesh</span>
+        <span class="state-badge">West Bengal</span>
+        <span class="state-badge">Karnataka</span>
+        <span class="state-badge">Tamil Nadu</span>
+        <span class="state-badge">Chhattisgarh</span>
+        <span class="state-badge">Madhya Pradesh</span>
+    </div>
+</section>
+
+<section class="container">
+    <h2 class="section-title">About Our Founder</h2>
+    <div class="person" style="margin:0 auto;">
+        <img src="{{ url_for('static', filename='founder_image.jpeg') }}" alt="Founder Image" style="max-width: 100%; height: auto;">
+        <h3>MITHILESH MISHRA</h3>
+        <h4>Founder & Managing Director</h4>
+        <p>
+            Visionary leader dedicated to building a trusted logistics company
+            focused on customer satisfaction, innovation, and operational
+            excellence — growing Dhanalaxmi Logistics from the ground up into
+            a multi-state transportation partner for major industrial clients.
+            and joint secretary of Akhil bhartiya transport association in the westbengal divison.
+        </p>
+    </div>
+</section>
+
+<section class="container">
+    <h2 class="section-title">Upcoming Projects</h2>
+    <div class="services">
+        <div class="card">
+            <h3>Sand Mining</h3>
+            <p>Expanding into sand mining operations to support the construction and infrastructure sector.</p>
+        </div>
+        <div class="card">
+            <h3>Cold Storages</h3>
+            <p>Building temperature-controlled storage facilities to serve perishable and cold-chain logistics.</p>
+        </div>
+        <div class="card">
+            <h3>Real Estate</h3>
+            <p>Entering real estate development, leveraging our logistics network and regional presence.</p>
+        </div>
+    </div>
+</section>
+
+<footer>
+<h3>Dhanalaxmi Logistics</h3>
+<p>Moving Businesses Forward</p>
+<p>Email: 24155431@kiit.ac.in</p>
+<p>Phone: +91-8972434012</p>
+<p>© 1980 Dhanalaxmi Logistics. All Rights Reserved.</p>
+</footer>
+
+</body>
+</html>

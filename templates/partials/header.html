@@ -1,0 +1,17 @@
+<header>
+<h1>Dhanalaxmi Logistics</h1>
+<nav>
+    <a href="{{ url_for('index') }}">Home</a>
+    <a href="{{ url_for('about') }}">About Us</a>
+
+    {% if session.get('username') %}
+        <a href="{{ url_for('dashboard') }}">Truck Search</a>
+        {% if session.get('role') == 'admin' %}
+            <a href="{{ url_for('admin_panel') }}">Founder/CEO Panel</a>
+        {% endif %}
+        <a href="{{ url_for('logout') }}">Logout ({{ session.get('full_name') }})</a>
+    {% else %}
+        <a href="{{ url_for('login') }}">Login</a>
+    {% endif %}
+</nav>
+</header>

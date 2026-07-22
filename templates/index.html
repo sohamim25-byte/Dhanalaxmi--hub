@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dhanalaxmi Logistics</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+{% include 'partials/header.html' %}
+
+<section class="hero">
+<div>
+<h2>Reliable Logistics. Trusted Delivery.</h2>
+<p>Delivering Excellence Across India with Speed, Safety & Commitment.</p>
+<a href="{{ url_for('about') }}" class="btn">Learn More</a>
+</div>
+</section>
+
+<section class="container">
+<h2 class="section-title">Our Services</h2>
+<div class="services">
+    <div class="card">
+        <h3>Road Transportation</h3>
+        <p>Fast and secure transportation services across India with timely delivery.</p>
+    </div>
+    <div class="card">
+        <h3>Warehouse Solutions</h3>
+        <p>Modern storage facilities with inventory management and security.</p>
+    </div>
+    <div class="card">
+        <h3>Supply Chain Management</h3>
+        <p>Complete logistics solutions for businesses of all sizes.</p>
+    </div>
+    <div class="card">
+        <h3>Express Delivery</h3>
+        <p>Efficient express logistics ensuring your cargo reaches on time.</p>
+    </div>
+</div>
+</section>
+
+<section class="container">
+<h2 class="section-title">Leadership</h2>
+<div class="leadership">
+    <div class="person">
+        <img src="{{ url_for('static', filename='founder_image.jpeg') }}" alt="Founder Image" style="max-width: 100%; height: auto;">
+        <h3>MITHILESH MISHRA</h3>
+        <h4>Founder & Managing Director</h4>
+        <p>Visionary leader dedicated to building a trusted logistics company focused on customer satisfaction, innovation, and operational excellence.</p>
+    </div>
+    <div class="person">
+        <img src="{{ url_for('static', filename='ceo_image.jpeg') }}" alt="CEO Image" style="max-width: 100%; height: auto;">
+        <h3>Srimanta Mahata</h3>
+        <h4>Chief Executive Officer (CEO)</h4>
+        <p>Leading the company with strategic planning, operational efficiency, and customer-centric logistics solutions.</p>
+    </div>
+</div>
+</section>
+
+<section class="container">
+<h2 class="section-title">Why Choose Us?</h2>
+<div class="services">
+    <div class="card"><h3>✔ Safe Delivery</h3><p>Reliable transportation with maximum cargo safety.</p></div>
+    <div class="card"><h3>✔ On-Time Service</h3><p>We value punctuality and timely shipment delivery.</p></div>
+    <div class="card"><h3>✔ Nationwide Network</h3><p>Serving businesses across India with efficient logistics.</p></div>
+</div>
+</section>
+
+<footer>
+<h3>Dhanalaxmi Logistics</h3>
+<p>Moving Businesses Forward</p>
+<p>Email: 24155431@kiit.ac.in</p>
+<p>Phone: +91-8972434012</p>
+<p>© 1980 Dhanalaxmi Logistics. All Rights Reserved.</p>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,259 @@
+* { margin:0; padding:0; box-sizing:border-box; font-family:Arial, Helvetica, sans-serif; }
+
+body { background:#f4f7fb; color:#333; }
+
+header {
+    background:#003366;
+    color:white;
+    padding:20px 60px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+header h1 { font-size:26px; }
+header nav a {
+    color:white;
+    text-decoration:none;
+    margin-left:20px;
+    font-weight:bold;
+}
+header nav a:hover { color:#ff9900; }
+
+.hero{
+    height:500px;
+    background:linear-gradient(rgba(0,0,0,.6),rgba(0,0,0,.6)),
+    url("https://images.unsplash.com/photo-1519003722824-194d4455a60c?auto=format&fit=crop&w=1500&q=80");
+    background-size:cover;
+    background-position:center;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    color:white;
+}
+.hero h2{ font-size:50px; }
+.hero p{ margin:20px 0; font-size:20px; }
+
+.btn{
+    background:#ff9900;
+    color:white;
+    padding:15px 35px;
+    text-decoration:none;
+    border-radius:5px;
+    font-size:18px;
+}
+
+.container{ width:90%; margin:auto; padding:60px 0; }
+.section-title{ text-align:center; color:#003366; margin-bottom:40px; }
+
+.services{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:25px;
+}
+.card{
+    background:white;
+    padding:30px;
+    border-radius:10px;
+    box-shadow:0 5px 15px rgba(0,0,0,0.15);
+    text-align:center;
+}
+.card h3{ color:#003366; margin-bottom:15px; }
+
+.leadership{ display:flex; flex-wrap:wrap; justify-content:center; gap:30px; }
+.person{
+    width:300px;
+    background:white;
+    border-radius:10px;
+    box-shadow:0 5px 15px rgba(0,0,0,.15);
+    padding:30px;
+    text-align:center;
+}
+.person img{ width:120px; height:120px; border-radius:50%; margin-bottom:15px; }
+
+footer{
+    background:#003366;
+    color:white;
+    text-align:center;
+    padding:20px;
+    margin-top:40px;
+}
+
+/* ---------- Auth pages (login/register) ---------- */
+.auth-wrap {
+    max-width:420px;
+    margin:70px auto;
+    background:white;
+    border-radius:10px;
+    box-shadow:0 5px 15px rgba(0,0,0,.15);
+    padding:40px;
+}
+.auth-wrap h2 { color:#003366; margin-bottom:8px; }
+.auth-wrap .sub { color:#777; font-size:14px; margin-bottom:24px; }
+.auth-wrap label {
+    display:block;
+    font-size:13px;
+    font-weight:bold;
+    color:#003366;
+    margin:14px 0 6px;
+}
+.auth-wrap input {
+    width:100%;
+    padding:10px 12px;
+    border:1px solid #cfd8e3;
+    border-radius:5px;
+    font-size:15px;
+}
+.auth-wrap input:focus { outline:2px solid #ff9900; }
+.btn-submit {
+    margin-top:22px;
+    width:100%;
+    padding:12px;
+    background:#ff9900;
+    color:white;
+    border:none;
+    border-radius:5px;
+    font-size:16px;
+    font-weight:bold;
+    cursor:pointer;
+}
+.btn-submit:hover { filter:brightness(1.05); }
+.auth-footer { margin-top:18px; font-size:14px; text-align:center; color:#555; }
+.auth-footer a { color:#003366; font-weight:bold; }
+
+.message { padding:10px 14px; border-radius:5px; font-size:14px; margin-bottom:16px; }
+.message.error   { background:#fdeaea; color:#a33; border:1px solid #f2b8b8; }
+.message.success { background:#e9f8ef; color:#2f7a4f; border:1px solid #b6e6c9; }
+
+/* ---------- Dashboard ---------- */
+.dash-container { max-width:900px; margin:40px auto; padding:0 20px; }
+.search-panel {
+    background:white;
+    border-radius:10px;
+    box-shadow:0 5px 15px rgba(0,0,0,.15);
+    padding:30px;
+    margin-bottom:30px;
+}
+.search-panel h2 { color:#003366; margin-bottom:16px; }
+.search-form { display:flex; gap:10px; }
+.search-form input {
+    flex:1;
+    padding:12px;
+    border:1px solid #cfd8e3;
+    border-radius:5px;
+    font-size:15px;
+    text-transform:uppercase;
+}
+.search-form button {
+    background:#003366;
+    color:white;
+    border:none;
+    padding:0 24px;
+    border-radius:5px;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+.result-card {
+    background:white;
+    border-radius:10px;
+    box-shadow:0 5px 15px rgba(0,0,0,.15);
+    padding:30px;
+}
+.result-card h3 { color:#003366; margin-bottom:16px; }
+.result-row {
+    display:flex;
+    justify-content:space-between;
+    padding:10px 0;
+    border-bottom:1px solid #eef1f6;
+}
+.result-row:last-child { border-bottom:none; }
+.result-row .label { color:#777; font-weight:bold; }
+.status-tag {
+    display:inline-block;
+    padding:4px 10px;
+    border-radius:20px;
+    font-size:12px;
+    font-weight:bold;
+    background:#e9f8ef;
+    color:#2f7a4f;
+}
+
+/* ---------- About page ---------- */
+.page-banner {
+    background:#003366;
+    color:white;
+    padding:50px 20px;
+    text-align:center;
+}
+.page-banner h2 { font-size:34px; }
+
+.state-badges {
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:12px;
+    max-width:800px;
+    margin:0 auto;
+}
+.state-badge {
+    background:#003366;
+    color:white;
+    padding:8px 18px;
+    border-radius:20px;
+    font-size:14px;
+    font-weight:bold;
+}
+
+/* ---------- Admin panel: add-staff form ---------- */
+.admin-form .sub { margin-bottom:16px; }
+.form-grid {
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(220px, 1fr));
+    gap:16px;
+    margin-bottom:10px;
+}
+.form-grid label {
+    display:block;
+    font-size:13px;
+    font-weight:bold;
+    color:#003366;
+    margin-bottom:6px;
+}
+.form-grid input {
+    width:100%;
+    padding:10px 12px;
+    border:1px solid #cfd8e3;
+    border-radius:5px;
+    font-size:15px;
+}
+.form-grid input:focus { outline:2px solid #ff9900; }
+
+/* ---------- Admin panel: staff table ---------- */
+.staff-table {
+    width:100%;
+    border-collapse:collapse;
+}
+.staff-table th, .staff-table td {
+    text-align:left;
+    padding:12px 10px;
+    border-bottom:1px solid #eef1f6;
+    font-size:14px;
+}
+.staff-table th { color:#003366; }
+.staff-thumb {
+    width:44px;
+    height:44px;
+    border-radius:50%;
+    object-fit:cover;
+}
+.staff-thumb-placeholder {
+    display:inline-flex;
+    width:44px;
+    height:44px;
+    border-radius:50%;
+    background:#eef1f6;
+    color:#999;
+    align-items:center;
+    justify-content:center;
+}

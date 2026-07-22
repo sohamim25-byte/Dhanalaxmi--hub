@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Founder/CEO Panel — Dhanalaxmi Logistics</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+{% include 'partials/header.html' %}
+
+<div class="dash-container">
+
+    <h2 class="section-title" style="text-align:left;margin-bottom:20px;">
+        Welcome, {{ session.get('full_name') }}
+    </h2>
+
+    {% if error %}
+        <div class="message error">{{ error }}</div>
+    {% endif %}
+
+    <!-- ============ Add Staff ============ -->
+    <div class="search-panel">
+        <h2>Add Staff Member</h2>
+        <p class="sub">Only the Founder and CEO can create staff accounts, set their job &amp; salary, and upload their photo.</p>
+
+        <form action="{{ url_for('add_staff') }}" method="post" enctype="multipart/form-data" class="admin-form">
+            <div class="form-grid">
+                <div>
+                    <label for="full_name">Full Name</label>
+                    <input type="text" id="full_name" name="full_name" required>
+                </div>
+                <div>
+                    <label for="job_title">Job Title</label>
+                    <input type="text" id="job_title" name="job_title" placeholder="e.g. Fleet Coordinator">
+                </div>
+                <div>
+                    <label for="salary">Salary (₹ / month)</label>
+                    <input type="number" id="salary" name="salary" min="0" step="0.01">
+                </div>
+                <div>
+                    <label for="photo">Photo</label>
+                    <input type="file" id="photo" name="photo" accept=".jpg,.jpeg,.png">
+                </div>
+                <div>
+                    <label for="username">Login Username</label>
+                    <input type="text" id="username" name="username" required>
+                </div>
+                <div>
+                    <label for="password">Temporary Password</label>
+                    <input type="password" id="password" name="password" required>
+                </div>
+            </div>
+            <button type="submit" class="btn-submit" style="max-width:220px;">Add Staff</button>
+        </form>
+    </div>
+
+    <!-- ============ Staff List ============ -->
+    <div class="search-panel">
+        <h2>Current Staff</h2>
+        {% if staff %}
+            <table class="staff-table">
+                <thead>
+                    <tr>
+                        <th>Photo</th>
+                        <th>Name</th>
+                        <th>Job Title</th>
+                        <th>Salary</th>
+                        <th>Username</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for member in staff %}
+                    <tr>
+                        <td>
+                            {% if member.photo_filename %}
+                                <img class="staff-thumb" src="{{ url_for('static', filename='uploads/' + member.photo_filename) }}" alt="{{ member.full_name }}">
+                            {% else %}
+                                <span class="staff-thumb-placeholder">—</span>
+                            {% endif %}
+                        </td>
+                        <td>{{ member.full_name }}</td>
+                        <td>{{ member.job_title or '—' }}</td>
+                        <td>{{ '₹%.2f'|format(member.salary) if member.salary else '—' }}</td>
+                        <td>{{ member.username }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        {% else %}
+            <p>No staff added yet.</p>
+        {% endif %}
+    </div>
+
+    <!-- ============ GST Returns ============ -->
+    <div class="search-panel">
+        <h2>GST Returns</h2>
+        <p class="sub">File returns, check filing status, and manage compliance directly on the official Government GST portal.</p>
+        <a href="https://www.gst.gov.in/" target="_blank" rel="noopener noreferrer" class="btn">Open GST Portal ↗</a>
+    </div>
+
+    <!-- ============ GPS Tracking ============ -->
+    <div class="search-panel">
+        <h2>GPS Tracking</h2>
+        <p class="sub">Track your fleet in real time on Wheels Eye.</p>
+        <a href="https://wheelseye.com/" target="_blank" rel="noopener noreferrer" class="btn">Open Wheels Eye ↗</a>
+    </div>
+
+</div>
+
+</body>
+</html>
